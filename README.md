@@ -12,4 +12,4 @@ Contact is abstract. The derived classes supply their own labels and
 details. Each contact contains an Address. The menu receives an
 IContactRepository and uses its methods to access the contact list.
 
-Changes last until the application exits. SQLite is planned for Week 4.
+Changes last until the application exits. 

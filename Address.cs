@@ -1,7 +1,7 @@
 /*
 Cora Germany
-November 15, 2026
-SDC320 - Course Project Week 1: Rolodex Contacts Application
+November 29, 2026
+SDC320 - Course Project Week 3: Rolodex Contacts Application
 Purpose: Represents the mailing address that belongs to a contact.
 This class is a component of Contact (composition).
 */
@@ -14,6 +14,11 @@ public class Address
     public string State { get; set; }
     public string ZipCode { get; set; }
 
+    // An empty address is valid when the user skips all address fields.
+    public Address() : this("", "", "", "")
+    {
+    }
+
     public Address(string street, string city, string state, string zipCode)
     {
         Street = street;
@@ -24,6 +29,8 @@ public class Address
 
     public override string ToString()
     {
-        return $"{Street}, {City}, {State} {ZipCode}";
+        string stateAndZip = $"{State} {ZipCode}".Trim();
+        return string.Join(", ", new[] { Street, City, stateAndZip }
+            .Where(part => !string.IsNullOrWhiteSpace(part)));
     }
 }

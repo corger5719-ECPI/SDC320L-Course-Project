@@ -1,23 +1,31 @@
 /*
 Cora Germany
-November 15, 2026
-SDC320 - Course Project Week 1: Rolodex Contacts Application
-Purpose: A business contact with an additional company property.
-Demonstrates inheritance from Contact.
+November 29, 2026
+SDC320 - Course Project Week 3: Rolodex Contacts Application
+Purpose: Stores and displays the details for a business contact.
 */
 namespace RolodexContacts;
 
-// Inheritance: BusinessContact IS a Contact.
 public class BusinessContact : Contact
 {
-    public string Company { get; set; }
-    public override string ContactType => "Business";
-    public override string ExtraDetails => $"Company: {Company}";
+    public string CompanyName { get; set; }
+    public string BusinessRelationship { get; set; }
+    public override string TypeName => "Business";
 
     public BusinessContact(string firstName, string lastName, string phone,
-        string email, Address address, string company)
+        string email, Address address, string companyName = "", string businessRelationship = "")
         : base(firstName, lastName, phone, email, address)
     {
-        Company = company;
+        CompanyName = companyName;
+        BusinessRelationship = businessRelationship;
+    }
+
+    public override string GetAdditionalDetails()
+    {
+        return string.Join("; ", new[]
+        {
+            string.IsNullOrWhiteSpace(CompanyName) ? "" : $"Company: {CompanyName}",
+            string.IsNullOrWhiteSpace(BusinessRelationship) ? "" : $"Relationship: {BusinessRelationship}"
+        }.Where(detail => detail.Length > 0));
     }
 }

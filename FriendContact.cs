@@ -1,23 +1,18 @@
 /*
 Cora Germany
-November 15, 2026
-SDC320 - Course Project Week 1: Rolodex Contacts Application
-Purpose: A friend contact with an additional birthday property.
-Demonstrates inheritance from Contact.
+November 29, 2026
+SDC320 - Course Project Week 3: Rolodex Contacts Application
+Purpose: Stores and displays the details for a friend contact.
 */
 namespace RolodexContacts;
 
-// Inheritance: FriendContact IS a Contact.
-public class FriendContact : Contact
+public class FriendContact : FamilyContact
 {
-    public string Birthday { get; set; }
-    public override string ContactType => "Friend";
-    public override string ExtraDetails => $"Birthday: {Birthday}";
+    public override string TypeName => "Friend";
 
     public FriendContact(string firstName, string lastName, string phone,
-        string email, Address address, string birthday)
-        : base(firstName, lastName, phone, email, address)
+        string email, Address address, DateTime? birthday = null)
+        : base(firstName, lastName, phone, email, address, birthday)
     {
-        Birthday = birthday;
     }
 }
